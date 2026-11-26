@@ -1,7 +1,8 @@
 # THE WORLD IN ONE DAY — Thursday 26 November 2026
 
-[![Competition](https://img.shields.io/badge/Competition-News%20Image%2026%20November%202026-orange)](https://make.fun/bounty/news-image-20261126)
-[![make.fun](https://img.shields.io/badge/make.fun-bounty-blueviolet)](https://make.fun)
+[![make.fun · news-image-20261126](https://make.fun/badge/news-image-20261126.svg)](https://make.fun/bounty/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
+[![rank](https://make.fun/badge/news-image-20261126/kangelon-max/news-image-20261126/rank.svg)](https://make.fun/bounty/news-image-20261126/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
+[![reward](https://make.fun/badge/news-image-20261126/kangelon-max/news-image-20261126/reward.svg)](https://make.fun/bounty/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 One image that sums up Thursday 26 November 2026's world news, drawn as a
