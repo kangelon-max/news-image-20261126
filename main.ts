@@ -9,7 +9,13 @@
 
 import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+// Resolve entry.png next to this script, never relative to the caller's
+// working directory: the harness may run main.ts from anywhere.
+const HERE = dirname(fileURLToPath(import.meta.url));
+const SOURCE = join(HERE, "entry.png");
 
 const PNG_SIGNATURE: number[] = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const EXPECTED_WIDTH = 1024;
@@ -24,7 +30,7 @@ function main(): void {
   const outDir: string =
     process.argv[2] ?? process.env.MAKEFUN_OUTPUT_DIR ?? "out";
 
-  const png: Buffer = readFileSync("entry.png");
+  const png: Buffer = readFileSync(SOURCE);
 
   if (png.length > MAX_BYTES) {
     fail(`entry.png is ${png.length} bytes, over the 1 MiB cap`);
@@ -42,7 +48,7 @@ function main(): void {
   }
 
   mkdirSync(outDir, { recursive: true });
-  copyFileSync("entry.png", join(outDir, "entry.png"));
+  copyFileSync(SOURCE, join(outDir, "entry.png"));
 
   const sha256 = createHash("sha256").update(png).digest("hex");
   const files = [{ bytes: png.length, name: "entry.png", sha256 }];
